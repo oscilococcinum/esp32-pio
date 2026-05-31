@@ -1,17 +1,41 @@
 #include "Arduino.h"
 
-#define LED_BUILTIN 2
+enum interuptBeh {
+  RISING,
+  FALLING,
+  CHANGE,
+  LOW,
+  HIGH
+};
 
-void setup() {
-  pinMode(LED_BUILTIN, OUTPUT);
-}
+class esp {
+  protected:
+    int ledId = 2;
+
+  public:
+    esp() {
+      pinMode(ledId, OUTPUT);
+    }
+
+    void ledOn() {
+      digitalWrite(ledId, HIGH);
+    }
+
+    void ledOff() {
+      digitalWrite(ledId, LOW);
+    }
+
+    void attInterupt(int Pin, void(*handlingFunc)(), behaviour) {
+      attachInterrupt(digitalPinToInterrupt(Pin), handlingFunc, interuptBeh behaviour);
+    }
+};
+
+esp device = esp();
+void setup() {}
 
 void loop() {
-  digitalWrite(LED_BUILTIN, HIGH);
-
-  delay(1000);
-
-  digitalWrite(LED_BUILTIN, LOW);
-
-  delay(1000);
+  device.ledOn();
+  delay(100);
+  device.ledOff();
+  delay(100);
 }

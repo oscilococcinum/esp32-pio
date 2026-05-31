@@ -18,6 +18,7 @@
               esp32-dev = pkgs.mkShell {
                 nativeBuildInputs = with pkgs; [
                   platformio
+                  llvmPackages_20.clang-unwrapped
                 ];
                 shellHook = "";
               };
